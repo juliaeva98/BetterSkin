@@ -50,6 +50,7 @@ An active API key is necessary for the Product Browser but the questionnaire and
 routines can still be accessed without it.
 
 GitHub Repository:
+https://github.com/juliaeva98/BetterSkin
 
 Video Walkthrough:
 https://owlssouthernct-my.sharepoint.com/:v:/r/personal/petrusj2_southernct_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fpetrusj2_southernct_edu%2FDocuments%2FRecordings%2FMeeting%20with%20Petrus%2C%20Julia%20E.-20261213_192621-Meeting%20Recording.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQpEhiy0NwGcR5fwauQPKv5yEgUDHK2105D5bCa1Kw1TUPN0nw
