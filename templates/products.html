@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Browser</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="{{url_for('home')}}">BetterSkin</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{url_for('home')}}">Home</a>
+                <a class="nav-link" href="{{url_for('questionnaire')}}">Questionnaire</a>
+                <a class="nav-link" href="{{url_for('products')}}">Product Browser</a>
+                <a class="nav-link" href="{{url_for('saved')}}">Saved Routines</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container my-5">
+        <h1>Product Browser</h1>
+        {% if error %}
+        <p class="text-danger">{{error}}</p>
+        {% endif %}
+        <form method="get" action="{{url_for('products')}}">
+            <input type="hidden" name="routine_id" value="{{routine_id or ''}}">
+            <input type="hidden" name="item_id" value="{{item_id or ''}}">
+            <div class="mb-3">
+                <label for="category" class="form-label">Product category</label>
+                <select id="category" name="category" class="form-select">
+                    <option value="cleanser" {% if category=="cleanser" %} selected{% endif %}>Cleanser</option>
+                    <option value="acne treatment" {% if category=="acne treatment" %} selected{% endif %}>Acne
+                        Treatment</option>
+                    <option value="vitamin c serum" {% if category=="vitamin c serum" %} selected{% endif %}>Vitamin C
+                        Serum</option>
+                    <option value="retinol" {% if category=="retinol" %} selected{% endif %}>Retinol</option>
+                    <option value="moisturizer" {% if category=="moisturizer" %} selected{% endif %}>Moisturizer
+                    </option>
+                    <option value="sunscreen" {% if category=="sunscreen" %} selected{% endif %}>Sunscreen</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary mb-3">Search</button>
+        </form>
+        <input type="text" id="searchInput" class="form-control mb-3" placeholder="Filter by product or brand">
+        <div class="row">
+            {% for product in products %}
+            <div class="col-md-4 mb-3 product">
+                <div class="card h-100">
+                    <img src="{{product.image_url}}" class="card-img-top" alt="{{product.name}}">
+                    <div class="card-body">
+                        <h4 class="card-title">{{product.name}}</h4>
+                        <p class="card-text">{{product.brand}}</p>
+                        <p class="card-text">{{product.subcategory}}</p>
+                        {% if routine_id and item_id %}
+                        <form method="post" action="/add_product">
+                            <input type="hidden" name="routine_id" value="{{routine_id}}">
+                            <input type="hidden" name="item_id" value="{{item_id}}">
+                            <input type="hidden" name="product_name" value="{{product.name}}">
+                            <input type="hidden" name="brand" value="{{product.brand}}">
+                            <input type="hidden" name="category" value="{{product.subcategory}}">
+                            <button type="submit" class="btn btn-primary">Add to routine</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </main>
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const products = document.querySelectorAll(".product");
+        searchInput.addEventListener("input", function () {
+            const search = searchInput.value.toLowerCase();
+            for (const product of products) {
+                const text = product.textContent.toLowerCase();
+                if (text.includes(search)) {
+                    product.style.display = "";
+                } else {
+                    product.style.display = "none";
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BetterSkin Questionnaire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="{{url_for('home')}}">BetterSkin</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{url_for('home')}}">Home</a>
+                <a class="nav-link" href="{{url_for('questionnaire')}}">Questionnaire</a>
+                <a class="nav-link" href="{{url_for('products')}}">Product Browser</a>
+                <a class="nav-link" href="{{url_for('saved')}}">Saved Routines</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container my-5">
+        <h1 class="mb-4">Skincare Questionnaire</h1>
+        {% if error%}
+        <p class="text-danger">{{error}}</p>
+        {% endif %}
+        <form method="POST" action="{{ url_for('questionnaire') }}">
+            <div class="mb-3">
+                <label for="skinType" class="form-label">What is your skin type?</label>
+                <select id="skinType" name="skinType" class="form-select" required>
+                    <option value="">Select your skin type</option>
+                    <option value="dry">Dry</option>
+                    <option value="combination">Combination</option>
+                    <option value="normal">Normal</option>
+                    <option value="oily">Oily</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="concern" class="form-label">What is your main skin concern?</label>
+                <select id="concern" name="concern" class="form-select" required>
+                    <option value="">Select your main concern</option>
+                    <option value="acne">Acne</option>
+                    <option value="hyperpigmentation">Hyperpigmentation</option>
+                    <option value="aging">Fine Lines and Aging</option>
+                    <option value="maintenance">General maintenance</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Build your routine</button>
+        </form>
+    </main>
+</body>
+
+</html>

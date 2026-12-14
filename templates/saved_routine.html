@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BetterSkin Saved Routines</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="{{url_for('home')}}">BetterSkin</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{url_for('home')}}">Home</a>
+                <a class="nav-link" href="{{url_for('questionnaire')}}">Questionnaire</a>
+                <a class="nav-link" href="{{url_for('products')}}">Product Browser</a>
+                <a class="nav-link" href="{{url_for('saved')}}">Saved Routines</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container my-5">
+        <h1>Your saved routine</h1>
+        <p>Your skin type is: {{ routine.skin_type }}</p>
+        <p>Your skin concern is: {{ routine.skin_concern }}</p>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>AM/PM</th>
+                    <th>Step</th>
+                    <th>Recommendations</th>
+                    <th>Product</th>
+                    <th>Brand</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.time_of_day }}</td>
+                    <td>{{ item.step_number }}</td>
+                    <td>{{ item.step_name }}</td>
+                    <td>
+                        {{ item.product_name or "" }}
+                        <a href="{{url_for('products', routine_id=item.routine_id, item_id=item.item_id)}}">Choose/Change
+                            Product</a>
+                        {% if item.product_id %}
+                        <form method="post" action="/remove_product">
+                            <input type="hidden" name="routine_id" value="{{item.routine_id}}">
+                            <input type="hidden" name="item_id" value="{{item.item_id}}">
+                            <button type="submit" class="btn btn-danger btn-sm">Remove item</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.brand or ""}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+
+</html>

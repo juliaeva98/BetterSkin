@@ -1,0 +1,47 @@
+body {
+    background-color: #f2d4df;
+    color: #702343;
+}
+
+.navbar {
+    background-color: #dea5bb;
+}
+
+.navbar-light .navbar-brand,
+.navbar-light .navbar.nav .nav-link {
+    color: #702343;
+}
+
+.btn-primary {
+    background-color: #b85c80;
+    border-color: #b85c80;
+}
+
+.btn-primary:hover {
+    background-color: #702343;
+    border-color: #702343;
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.card {
+    border: 1px solid #dea5bb;
+    border-radius: 15px;
+    color: #702343;
+}
+
+.table {
+    color: #702343;
+}
+
+a {
+    color: #702343
+}
+
+a:hover {
+    color: #b85c80
+}
